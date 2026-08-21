@@ -9,8 +9,7 @@ Tools Used
 
 * Postman
 * GitHub
-* REST API
-* JSON
+
 
 Testing Scope
 
