@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "a1c994b2-8fea-4300-8720-41a928b08709",
+    "name": "Get  Spacific Contact",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14387415",
+    "_collection_link": "https://go.postman.co/collection/57526329-a1c994b2-8fea-4300-8720-41a928b08709?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get contact with valid id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"response is json \", function () {\r",
+              "     pm.response.to.be.json;\r",
+              "});\r",
+              "let response= pm.response.json();\r",
+              "\r",
+              "pm.test(\"contact id exists \", function () {\r",
+              "     pm.expect(response._id).to.exist;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"required fields \", function () {\r",
+              "     pm.expect(response.firstName).to.exist;\r",
+              "     pm.expect(response.lastName).to.exist;\r",
+              "      pm.expect(response.email).to.exist;\r",
+              "});\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base-url}}/contacts/6a84d6e537f3b80015a24b3d",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "contacts",
+            "6a84d6e537f3b80015a24b3d"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get contact with invalid id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/contacts/fgg",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "contacts",
+            "fgg"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get contect without token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(401);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/contacts/",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "contacts",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get contact with invalid token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(401);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "sdfghjkl;fghjkl",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/contacts/",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "contacts",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
